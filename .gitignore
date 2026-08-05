@@ -1,0 +1,53 @@
+# dependências
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+
+# misc
+.DS_Store
+*.pem
+desktop.ini
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+.pnpm-debug.log*
+
+# variáveis de ambiente — menos o modelo sem valores
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------------------------------------------------------------------------
+# Material interno. Não versionar.
+#
+# Os PDFs em COMPLIANCE/ trazem no rodapé "documento de uso interno e restrito
+# da BRS Promotora, sendo proibida sua reprodução, divulgação, compartilhamento".
+# São a FONTE da conversão, não o produto: o texto publicável vive em
+# src/content/documentos/*.mdx, que é o que vai ao ar.
+#
+# docs/extracao/ guarda o texto bruto saído dos PDFs, usado só para conferir a
+# conversão. Mesmo motivo.
+# ---------------------------------------------------------------------------
+/COMPLIANCE/
+/docs/extracao/
+
+# Arte de marca — fica no Drive do Marketing. Em public/brand/ ficam só os
+# arquivos efetivamente usados em produção.
+#
+# Sem aspas: o .gitignore não as interpreta como delimitador, e o padrão
+# "/BRS Promotora/" entre aspas procuraria um diretório cujo nome começa e
+# termina com aspas. Espaço no meio do padrão não precisa de escape.
+/BRS Promotora/
+

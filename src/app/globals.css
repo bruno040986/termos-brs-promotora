@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+/*
+  Tokens da Central de Termos Legais da BRS Promotora.
+
+  A página é de leitura longa — documentos de até 30 seções de prosa jurídica.
+  Toda decisão aqui serve à legibilidade primeiro: superfície clara, medida de
+  linha curta, entrelinha alta, e a marca entrando como acento, nunca sob texto
+  corrido.
+*/
+
+@theme {
+  /*
+    --- Degradê institucional ---
+
+    MEDIDO nos pixels da arte, não copiado do manual.
+
+    O manual (BRS Promotora/IDENTIDADE-VISUAL-BRS-PROMOTORA.png) documenta
+    #FF2D6D -> #8A2BE2 -> #2D7CFF, mas é inconsistente consigo mesmo: os pixels
+    do próprio swatch dele medem #E01A94 -> #741FDB -> #1647E5, que não são os
+    hexadecimais que ele imprime ao lado. E nenhum dos dois bate com os arquivos
+    de logotipo. O arquivo tem 1024x1536 e divide pasta com um "ChatGPT
+    Image" — é mockup gerado, não especificação.
+
+    Os seis arquivos de logotipo oficiais, por outro lado, concordam entre si
+    dentro de 1 a 2 níveis por canal. Amostrando os pixels coloridos e
+    projetando no eixo de maior correlação com o matiz, o degradê aparece a 70
+    graus com r = -0,99 em todos:
+
+      LOGO DEGRADE COM LETRA PRETA SEM FUNDO   #d8273e -> #566ff9
+      LOGO ICONE DEGRADE COM LETRA BRANCA      #d8273e -> #576ef8
+      LOGO SÍMBOLO BRS FUNDO BRANCO            #db263b -> #5570fb
+      LOGOMARCA RETANGULAR                     #dc384c -> #6078f9
+
+    Vale o mesmo precedente do Alvo Consig, firmado em 26/07/2026: quando o
+    manual e a arte divergem, a arte manda.
+
+    Observação útil: este degradê é acessível de ponta a ponta. Todo ponto dá
+    pelo menos 4,17:1 sobre branco, e branco por cima dá o mesmo. Não foi
+    preciso escurecer nada — ao contrário do Alvo, onde o primeiro ponto teve de
+    ceder 6%.
+  */
+  --brand-g1: #d8273e;
+  --brand-g2: #c13460;
+  --brand-g3: #a44489;
+  --brand-g4: #8953b1;
+  --brand-g5: #6c63da;
+  --brand-g6: #566ff9;
+
+  /*
+    --- Ações ---
+
+    O azul da ponta do degradê dá 4,17:1 sobre branco, abaixo do mínimo AA.
+    Como é a cor dos links — e link em texto jurídico corrido precisa passar —
+    ele escurece para 4,55:1. A diferença é imperceptível fora de comparação
+    lado a lado.
+
+    O vermelho da outra ponta já passa (4,91:1) e fica intacto.
+  */
+  --color-acento: var(--brand-g1);
+  --color-link: #4c67f9;
+  --color-link-hover: #3550d4;
+
+  /* --- Superfícies --- */
+  --color-superficie: #ffffff;
+  --color-superficie-alt: #f8f9fc;
+  --color-superficie-fundo: #f1f3f9;
+  --color-escuro: #0e112b;
+
+  /* --- Texto --- */
+  --color-tinta: #0e112b; /* 18,5:1 sobre branco */
+  --color-tinta-media: #4a5168; /* 7,6:1 — texto de apoio */
+  --color-tinta-fraca: #6b7280; /* 4,8:1 — metadados, datas */
+  --color-tinta-inversa: #ffffff;
+
+  /* --- Linhas --- */
+  --color-linha: #e3e7ef;
+  --color-linha-fraca: #f0f2f7;
+
+  /* --- Estados --- */
+  --color-aviso: #8a5a00;
+  --color-aviso-fundo: #fff8e6;
+  --color-aviso-linha: #f0d9a0;
+
+  /* --- Tipografia --- */
+  --font-titulo: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-texto: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /*
+    Corpo em 17px, não 16. São documentos que a pessoa lê por dez minutos, não
+    escaneia — e boa parte do público (aposentados e pensionistas do consignado)
+    lê em tela de celular sem óculos.
+  */
+  --text-corpo: 1.0625rem;
+  --text-corpo--line-height: 1.75;
+
+  --text-corpo-sm: 0.9375rem;
+  --text-corpo-sm--line-height: 1.65;
+
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.5;
+
+  --text-rotulo: 0.6875rem;
+  --text-rotulo--line-height: 1;
+  --text-rotulo--letter-spacing: 0.09em;
+  --text-rotulo--font-weight: 600;
+
+  --text-titulo-central: clamp(2rem, 4.5vw, 2.75rem);
+  --text-titulo-central--line-height: 1.1;
+  --text-titulo-central--letter-spacing: -0.025em;
+  --text-titulo-central--font-weight: 700;
+
+  --text-titulo-doc: clamp(1.625rem, 3.2vw, 2.125rem);
+  --text-titulo-doc--line-height: 1.2;
+  --text-titulo-doc--letter-spacing: -0.02em;
+  --text-titulo-doc--font-weight: 700;
+
+  --text-secao: 1.3125rem;
+  --text-secao--line-height: 1.35;
+  --text-secao--font-weight: 600;
+
+  --text-subsecao: 1.0625rem;
+  --text-subsecao--line-height: 1.4;
+  --text-subsecao--font-weight: 600;
+
+  /* --- Ritmo --- */
+  --container-central: 1120px;
+  --container-leitura: 45rem; /* ~70ch no corpo de 17px */
+
+  --radius-DEFAULT: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  --shadow-cartao: 0 1px 2px rgba(14, 17, 43, 0.04);
+  --shadow-flutuante: 0 8px 32px rgba(14, 17, 43, 0.1);
+}
+
+/*
+  --- Tema escuro ---
+
+  Segue a preferência do sistema. Não há alternador manual: um site de
+  documentos legais não deveria guardar preferência em cookie — a Política de
+  Cookies aqui declara que o site não usa nenhum, e o código precisa ser
+  verdadeiro em relação ao que o documento afirma.
+
+  Sobrescreve as variáveis em `:root`, não em `@theme`. No Tailwind v4 `@theme`
+  só vale no topo do arquivo; dentro de `@media` ele é ignorado em silêncio, que
+  é o pior tipo de falha. Como as utilidades geradas apontam para
+  `var(--color-*)`, trocar o valor da variável basta e vale para todas elas.
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-superficie: #0e112b;
+    --color-superficie-alt: #151935;
+    --color-superficie-fundo: #090b1e;
+
+    --color-tinta: #eceef5; /* 15,98:1 */
+    --color-tinta-media: #a8b0c6; /* 8,55:1 */
+    --color-tinta-fraca: #8891a8; /* 5,88:1 */
+
+    --color-linha: #262c4c;
+    --color-linha-fraca: #1c2140;
+
+    /* Os tons cheios não passam sobre o fundo escuro: #d8273e dá 3,77:1 e
+       #566ff9 dá 4,44:1, ambos abaixo de 4,5:1. Estes tints dão 5,18:1 e
+       7,30:1. O link ficou bem acima do mínimo de propósito — é a cor de
+       maior densidade dentro de um parágrafo jurídico. */
+    --color-acento: #e8536a;
+    --color-link: #8a9cff;
+    --color-link-hover: #a8b5ff;
+
+    --color-aviso: #f0c674;
+    --color-aviso-fundo: #2a2313;
+    --color-aviso-linha: #5c4a20;
+
+    --shadow-cartao: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-flutuante: 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* compensa o cabeçalho fixo ao pular para uma cláusula por âncora */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-superficie);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-titulo);
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--brand-g4) 22%, transparent);
+  }
+}
+
+@layer utilities {
+  .bg-degrade-marca {
+    background-image: linear-gradient(
+      100deg,
+      var(--brand-g1) 0%,
+      var(--brand-g2) 20%,
+      var(--brand-g3) 40%,
+      var(--brand-g4) 60%,
+      var(--brand-g5) 80%,
+      var(--brand-g6) 100%
+    );
+  }
+
+  .texto-degrade-marca {
+    background-image: linear-gradient(
+      100deg,
+      var(--brand-g1) 0%,
+      var(--brand-g3) 45%,
+      var(--brand-g6) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .container-central {
+    width: 100%;
+    max-width: var(--container-central);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (width >= 1024px) {
+    .container-central {
+      padding-inline: 2.5rem;
+    }
+  }
+}
+
+/*
+  --- Impressão ---
+
+  Jurídico, cliente e parceiro vão querer o documento em papel ou PDF. O que
+  sobra na folha é o texto do documento e a identificação da empresa; some tudo
+  que só serve para navegar na tela.
+*/
+@media print {
+  @page {
+    margin: 1.8cm 1.6cm;
+  }
+
+  :root {
+    --color-superficie: #ffffff;
+    --color-superficie-alt: #ffffff;
+    --color-tinta: #000000;
+    --color-tinta-media: #333333;
+    --color-tinta-fraca: #555555;
+    --color-linha: #cccccc;
+  }
+
+  .nao-imprimir {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+  }
+
+  main {
+    max-width: none !important;
+  }
+
+  /* Não quebrar um título do rodapé de página e deixar o texto órfão adiante. */
+  h1,
+  h2,
+  h3 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  p,
+  li,
+  blockquote,
+  table {
+    break-inside: avoid-page;
+  }
+
+  /* Em papel o leitor não pode clicar: o destino do link vira texto. */
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+    word-break: break-all;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
