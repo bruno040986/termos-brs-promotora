@@ -4,6 +4,9 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
+  // Contêiner (VPS): o Dockerfile liga BUILD_STANDALONE=1. Na Vercel fica desligado
+  // para não alterar o formato do build de lá.
+  output: process.env.BUILD_STANDALONE === "1" ? "standalone" : undefined,
 };
 
 /**
