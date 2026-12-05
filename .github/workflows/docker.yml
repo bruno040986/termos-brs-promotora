@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: docker-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   IMAGE: ghcr.io/bruno040986/termos-brs-promotora
@@ -48,3 +48,17 @@ jobs:
           cache-to: type=gha,mode=max
           build-args: |
             NEXT_PUBLIC_INDEXAVEL=${{ secrets.NEXT_PUBLIC_INDEXAVEL }}
+
+      # A chave so executa /opt/brs/deploy/deploy.sh na VPS (comando forcado).
+      # O token do job vai pela entrada padrao e serve so para a VPS puxar esta imagem.
+      - name: Publica na VPS
+        env:
+          VPS_DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "$VPS_DEPLOY_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          echo "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo "$GHCR_TOKEN" | ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "root@$VPS_HOST" "termos ${GITHUB_SHA::7}"
